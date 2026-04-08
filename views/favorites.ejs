@@ -1,0 +1,79 @@
+<!-- Favorites Page - Azure Horizon Design -->
+<div style="background-color: #f7f9fc; font-family: 'Manrope', sans-serif; color: #181c1e; -webkit-font-smoothing: antialiased; min-height: 100vh;">
+    <%- include('partials/navbar') %>
+
+    <!-- Main Content -->
+    <main style="padding-top: 7rem; padding-bottom: 5rem; max-width: 80rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem;">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 3rem;" class="lg:grid-cols-12">
+            <!-- Sidebar -->
+            <div style="grid-column: span 1;" class="lg:col-span-3">
+                <div style="position: sticky; top: 7rem;">
+                    <div style="background: #ffffff; padding: 1rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="/profile" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">person</span>
+                                Profile
+                            </a>
+                            <a href="/bookings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">confirmation_number</span>
+                                My Bookings
+                            </a>
+                            <a href="/favorites" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 700; color: #004d65; background: #bfe9ff; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="font-family: 'Material Symbols Outlined';">favorite</span>
+                                Favorites
+                            </a>
+                            <a href="/settings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">settings</span>
+                                Settings
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div style="grid-column: span 1;" class="lg:col-span-9">
+                <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 700; color: #181c1e; margin-bottom: 1.5rem;">My Favorites</h1>
+                
+                <% if (favorites && favorites.length > 0) { %>
+                    <div style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 1.5rem;" class="md:grid-cols-2 lg:grid-cols-3">
+                        <% favorites.forEach(fav => { %>
+                            <div style="background: #ffffff; border-radius: 1rem; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                                <a href="/hotel/<%= fav.hotel.id %>" style="text-decoration: none; color: inherit;">
+                                    <div style="position: relative; height: 12rem;">
+                                        <img src="<%= fav.hotel.image %>" alt="<%= fav.hotel.name %>" style="width: 100%; height: 100%; object-fit: cover;"/>
+                                    </div>
+                                    <div style="padding: 1.5rem;">
+                                        <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.125rem; font-weight: 700; color: #181c1e; margin-bottom: 0.25rem;"><%= fav.hotel.name %></h3>
+                                        <p style="color: #3f484d; font-size: 0.875rem; margin-bottom: 0.5rem;"><%= fav.hotel.location %></p>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                                            <span style="font-family: 'Material Symbols Outlined'; color: #944a00; font-size: 1rem;">star</span>
+                                            <span style="font-weight: 600; color: #181c1e;"><%= fav.hotel.rating.toFixed(1) %></span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span style="font-size: 1.25rem; font-weight: 700; color: #004d65;">$<%= fav.hotel.price %><span style="font-size: 0.875rem; font-weight: 500; color: #3f484d;">/night</span></span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <form method="POST" action="/api/favorites/<%= fav.hotel.id %>" style="padding: 0 1.5rem 1.5rem;">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="submit" style="width: 100%; padding: 0.75rem; background: #fee2e2; color: #dc2626; font-weight: 600; border: none; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;" onmouseover="this.style.backgroundColor='#fecaca'" onmouseout="this.style.backgroundColor='#fee2e2'">
+                                        <span style="font-family: 'Material Symbols Outlined';">delete</span>
+                                        Remove
+                                    </button>
+                                </form>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% } else { %>
+                    <div style="background: #ffffff; padding: 3rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); text-align: center;">
+                        <span style="font-family: 'Material Symbols Outlined'; font-size: 4rem; color: #e0e3e5; margin-bottom: 1rem;">favorite</span>
+                        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 700; color: #181c1e; margin-bottom: 0.75rem;">No favorites yet</h2>
+                        <p style="color: #70787e; margin-bottom: 1.5rem;">Save your favorite hotels to find them easily later.</p>
+                        <a href="/search" style="padding: 0.75rem 1.5rem; background: #004d65; color: #ffffff; font-weight: 700; border-radius: 0.5rem; text-decoration: none;">Browse Hotels</a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</div>

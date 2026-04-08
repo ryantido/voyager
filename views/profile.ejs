@@ -1,0 +1,112 @@
+<!-- Profile Page - Azure Horizon Design -->
+<div style="background-color: #f7f9fc; font-family: 'Manrope', sans-serif; color: #181c1e; -webkit-font-smoothing: antialiased; min-height: 100vh;">
+    <%- include('partials/navbar') %>
+
+    <!-- Main Content -->
+    <main style="padding-top: 7rem; padding-bottom: 5rem; max-width: 80rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem;">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 3rem;" class="lg:grid-cols-12">
+            <!-- Sidebar -->
+            <div style="grid-column: span 1;" class="lg:col-span-3">
+                <div style="position: sticky; top: 7rem;">
+                    <!-- Profile Card -->
+                    <div style="background: #ffffff; padding: 2rem; border-radius: 1rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <div style="width: 6rem; height: 6rem; background: #004d65; border-radius: 9999px; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 700;">
+                                <%= user?.name?.charAt(0) || 'J' %>
+                            </div>
+                            <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 700; color: #181c1e; margin-bottom: 0.25rem;"><%= user?.name || 'John Doe' %></h2>
+                            <p style="color: #3f484d; font-size: 0.875rem;"><%= user?.email || 'john.doe@example.com' %></p>
+                        </div>
+                        <button style="width: 100%; padding: 0.75rem; background: #f2f4f6; color: #004d65; font-weight: 700; border-radius: 0.5rem; border: none; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#e0e3e5'" onmouseout="this.style.backgroundColor='#f2f4f6'"><a href="#edit-profile" style="text-decoration: none; color: inherit;">Edit Profile</a></button>
+                    </div>
+
+                    <!-- Navigation Menu -->
+                    <div style="background: #ffffff; padding: 1rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="/profile" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 700; color: #004d65; background: #bfe9ff; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="font-family: 'Material Symbols Outlined';">person</span>
+                                Profile
+                            </a>
+                            <a href="/bookings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">confirmation_number</span>
+                                My Bookings
+                            </a>
+                            <a href="/favorites" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">favorite</span>
+                                Favorites
+                            </a>
+                            <a href="/settings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">settings</span>
+                                Settings
+                            </a>
+                            <a href="/api/auth/sign-out" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #940000; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#ffdada'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">logout</span>
+                                Sign Out
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div id="edit-profile" style="grid-column: span 1;" class="lg:col-span-9">
+                <!-- Profile Information -->
+                <div style="background: #ffffff; padding: 2rem; border-radius: 1rem; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 700; color: #181c1e; margin-bottom: 1.5rem;">Profile Information</h2>
+                    <form method="POST" action="/profile" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Name</label>
+                            <input type="text" name="name" value="<%= user?.name || '' %>" style="width: 100%; padding: 0.75rem 1rem; background: #f2f4f6; border: none; border-radius: 0.5rem; outline: none; font-family: inherit;" onfocus="this.style.boxShadow='0 0 0 2px #004d65'" onblur="this.style.boxShadow='none'"/>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Email</label>
+                            <input type="email" name="email" value="<%= user?.email || '' %>" style="width: 100%; padding: 0.75rem 1rem; background: #f2f4f6; border: none; border-radius: 0.5rem; outline: none; font-family: inherit;" onfocus="this.style.boxShadow='0 0 0 2px #004d65'" onblur="this.style.boxShadow='none'"/>
+                        </div>
+                        <div style="grid-column: span 2;">
+                            <button type="submit" style="padding: 0.75rem 2rem; background: #004d65; color: #ffffff; font-weight: 700; border-radius: 0.5rem; border: none; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#006685'" onmouseout="this.style.backgroundColor='#004d65'">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div style="background: #ffffff; padding: 2rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 700; color: #181c1e; margin-bottom: 1.5rem;">Recent Bookings</h2>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <% (user?.bookings || []).slice(0, 2).forEach(booking => { %>
+                        <div style="padding: 1.5rem; border: 1px solid #e6e8eb; border-radius: 0.75rem; display: flex; gap: 1rem;" class="sm:items-center">
+                            <img src="<%= booking.hotel?.image || 'https://images.unsplash.com/photo-1566073771259-6a8506099945' %>" alt="Hotel" style="width: 5rem; height: 5rem; object-fit: cover; border-radius: 0.5rem;"/>
+                            <div style="flex: 1;">
+                                <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: #004d65; margin-bottom: 0.25rem;"><%= booking.hotel?.name || 'Grand Royale Hotel' %></h3>
+                                <p style="color: #3f484d; font-size: 0.875rem; margin-bottom: 0.5rem;"><%= booking.hotel?.location || 'Paris, France' %></p>
+                                <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.75rem; color: #3f484d;">
+                                    <span><%= new Date(booking.checkIn).toLocaleDateString() %> - <%= new Date(booking.checkOut).toLocaleDateString() %></span>
+                                    <span>•</span>
+                                    <span><%= booking.guests %> Guests</span>
+                                    <span>•</span>
+                                    <span style="color: #006c00; font-weight: 700;"><%= booking.status %></span>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: #181c1e; font-size: 1.125rem;">$<%= booking.totalPrice %></p>
+                                <button style="color: #004d65; font-size: 0.875rem; font-weight: 700; background: none; border: none; cursor: pointer;">View Details</button>
+                            </div>
+                        </div>
+                        <% }) %>
+                        <% if (!user?.bookings?.length) { %>
+                        <div style="text-align: center; padding: 3rem;">
+                            <span style="font-family: 'Material Symbols Outlined'; font-size: 3rem; color: #bfc8ce; margin-bottom: 1rem;">event_busy</span>
+                            <p style="color: #3f484d;">No bookings yet. Start exploring!</p>
+                            <a href="/search" style="display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background: #004d65; color: #ffffff; font-weight: 700; border-radius: 0.5rem; text-decoration: none; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#006685'">Browse Hotels</a>
+                        </div>
+                        <% } %>
+                    </div>
+                    <% if (user?.bookings?.length > 2) { %>
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <button style="color: #004d65; font-weight: 700; background: none; border: none; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">View All Bookings</button>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

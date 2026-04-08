@@ -1,0 +1,77 @@
+<!-- My Bookings Page - Azure Horizon Design -->
+<div style="background-color: #f7f9fc; font-family: 'Manrope', sans-serif; color: #181c1e; -webkit-font-smoothing: antialiased; min-height: 100vh;">
+    <%- include('partials/navbar') %>
+
+    <!-- Main Content -->
+    <main style="padding-top: 7rem; padding-bottom: 5rem; max-width: 80rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem;">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 3rem;" class="lg:grid-cols-12">
+            <!-- Sidebar -->
+            <div style="grid-column: span 1;" class="lg:col-span-3">
+                <div style="position: sticky; top: 7rem;">
+                    <div style="background: #ffffff; padding: 1rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="/profile" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">person</span>
+                                Profile
+                            </a>
+                            <a href="/bookings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 700; color: #004d65; background: #bfe9ff; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="font-family: 'Material Symbols Outlined';">confirmation_number</span>
+                                My Bookings
+                            </a>
+                            <a href="/favorites" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">favorite</span>
+                                Favorites
+                            </a>
+                            <a href="/settings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">settings</span>
+                                Settings
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div style="grid-column: span 1;" class="lg:col-span-9">
+                <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 700; color: #181c1e; margin-bottom: 1.5rem;">My Bookings</h1>
+                
+                <% if (user?.bookings?.length > 0) { %>
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <% user.bookings.forEach(booking => { %>
+                            <div style="background: #ffffff; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); display: grid; grid-template-columns: 200px 1fr auto; gap: 1.5rem; align-items: center;">
+                                <img src="<%= booking.hotel?.image || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400' %>" alt="<%= booking.hotel?.name %>" style="width: 100%; height: 140px; object-fit: cover; border-radius: 0.5rem;"/>
+                                <div>
+                                    <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 700; color: #181c1e; margin-bottom: 0.5rem;"><%= booking.hotel?.name || 'Hotel Name' %></h3>
+                                    <p style="color: #3f484d; font-size: 0.875rem; margin-bottom: 0.5rem;"><%= booking.hotel?.location || 'Location' %></p>
+                                    <p style="color: #004d65; font-weight: 700;">$<%= booking.hotel?.price || 0 %> / night</p>
+                                    <div style="display: flex; gap: 1rem; margin-top: 0.75rem; font-size: 0.875rem; color: #70787e;">
+                                        <span>Check-in: <%= new Date(booking.checkIn).toLocaleDateString() %></span>
+                                        <span>Check-out: <%= new Date(booking.checkOut).toLocaleDateString() %></span>
+                                    </div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="display: inline-block; padding: 0.5rem 1rem; background: <%= booking.status === 'confirmed' ? '#d1fae5' : (booking.status === 'cancelled' ? '#fee2e2' : '#fef3c7') %>; color: <%= booking.status === 'confirmed' ? '#065f46' : (booking.status === 'cancelled' ? '#991b1b' : '#92400e') %>; font-weight: 600; border-radius: 9999px; font-size: 0.875rem; text-transform: capitalize;">
+                                        <%= booking.status %>
+                                    </span>
+                                    <form method="POST" action="/api/bookings/<%= booking.id %>/cancel" style="margin-top: 0.75rem;">
+                                        <input type="hidden" name="_method" value="PUT">
+                                        <button type="submit" <%= booking.status === 'cancelled' ? 'disabled' : '' %> style="padding: 0.5rem 1rem; background: <%= booking.status === 'cancelled' ? '#e0e3e5' : '#940000' %>; color: white; border: none; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 600; cursor: <%= booking.status === 'cancelled' ? 'not-allowed' : 'pointer' %>;">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% } else { %>
+                    <div style="background: #ffffff; padding: 3rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); text-align: center;">
+                        <span style="font-family: 'Material Symbols Outlined'; font-size: 4rem; color: #e0e3e5; margin-bottom: 1rem;">confirmation_number</span>
+                        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 700; color: #181c1e; margin-bottom: 0.75rem;">No bookings yet</h2>
+                        <p style="color: #70787e; margin-bottom: 1.5rem;">Start exploring and book your first stay!</p>
+                        <a href="/search" style="padding: 0.75rem 1.5rem; background: #004d65; color: #ffffff; font-weight: 700; border-radius: 0.5rem; text-decoration: none;">Browse Hotels</a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,117 @@
+<!-- Verification Page - Azure Horizon Design -->
+<div style="min-height: 100vh; background-color: #f7f9fc; font-family: 'Manrope', sans-serif; color: #181c1e; display: flex; flex-direction: column;">
+    <%- include('partials/navbar') %>
+
+    <!-- Main Content -->
+    <main style="flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 8rem 1rem 3rem; margin-top: 5rem;">
+        <div style="width: 100%; max-width: 32rem;">
+            <!-- Editorial Entry Point -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; background: #bfe9ff; border-radius: 9999px; margin-bottom: 1.5rem;">
+                    <span style="font-family: 'Material Symbols Outlined'; color: #004d65; font-size: 1.875rem; font-variation-settings: 'FILL' 1;">encrypted</span>
+                </div>
+                <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.25rem; font-weight: 800; color: #004d65; letter-spacing: -0.025em; margin-bottom: 1rem;">Confirm it's you</h1>
+                <p style="color: #3f484d; font-size: 1.125rem; line-height: 1.6; max-width: 24rem; margin: 0 auto;">We've sent a 6-digit verification code to your registered device. Enter it below to secure your journey.</p>
+            </div>
+
+            <!-- OTP Card -->
+            <div style="background: #ffffff; padding: 2rem; border-radius: 0.75rem; box-shadow: 0 32px 64px -15px rgba(24, 28, 30, 0.06); border: 1px solid rgba(191, 200, 206, 0.15);">
+                <form id="verification-form" method="POST" action="/verify" style="display: flex; flex-direction: column; gap: 2.5rem;">
+                    <!-- OTP Input Grid -->
+                    <div style="display: flex; justify-content: center; gap: 0.5rem;">
+                        <input type="text" maxlength="1" class="otp-input" style="width: 3rem; height: 4rem; text-align: center; font-size: 1.5rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; border-radius: 0.5rem; background: #e0e3e5; border: 2px solid transparent; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#004d65'; this.style.boxShadow='0 0 0 2px rgba(0, 77, 101, 0.2)'" onblur="this.style.borderColor='transparent'; this.style.boxShadow='none'"/>
+                        <input type="text" maxlength="1" class="otp-input" style="width: 3rem; height: 4rem; text-align: center; font-size: 1.5rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; border-radius: 0.5rem; background: #e0e3e5; border: 2px solid transparent; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#004d65'; this.style.boxShadow='0 0 0 2px rgba(0, 77, 101, 0.2)'" onblur="this.style.borderColor='transparent'; this.style.boxShadow='none'"/>
+                        <input type="text" maxlength="1" class="otp-input" style="width: 3rem; height: 4rem; text-align: center; font-size: 1.5rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; border-radius: 0.5rem; background: #e0e3e5; border: 2px solid transparent; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#004d65'; this.style.boxShadow='0 0 0 2px rgba(0, 77, 101, 0.2)'" onblur="this.style.borderColor='transparent'; this.style.boxShadow='none'"/>
+                        <input type="text" maxlength="1" class="otp-input" style="width: 3rem; height: 4rem; text-align: center; font-size: 1.5rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; border-radius: 0.5rem; background: #e0e3e5; border: 2px solid transparent; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#004d65'; this.style.boxShadow='0 0 0 2px rgba(0, 77, 101, 0.2)'" onblur="this.style.borderColor='transparent'; this.style.boxShadow='none'"/>
+                        <input type="text" maxlength="1" class="otp-input" style="width: 3rem; height: 4rem; text-align: center; font-size: 1.5rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; border-radius: 0.5rem; background: #e0e3e5; border: 2px solid transparent; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#004d65'; this.style.boxShadow='0 0 0 2px rgba(0, 77, 101, 0.2)'" onblur="this.style.borderColor='transparent'; this.style.boxShadow='none'"/>
+                        <input type="text" maxlength="1" class="otp-input" style="width: 3rem; height: 4rem; text-align: center; font-size: 1.5rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; border-radius: 0.5rem; background: #e0e3e5; border: 2px solid transparent; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#004d65'; this.style.boxShadow='0 0 0 2px rgba(0, 77, 101, 0.2)'" onblur="this.style.borderColor='transparent'; this.style.boxShadow='none'"/>
+                    </div>
+
+                    <!-- Action Stack -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <button type="submit" style="width: 100%; background: #004d65; color: #ffffff; font-weight: 700; padding: 1rem; border-radius: 0.5rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); transition: all 0.2s; border: none; cursor: pointer;" onmouseover="this.style.backgroundColor='#006685'" onmouseout="this.style.backgroundColor='#004d65'">
+                            Verify Code
+                        </button>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                            <p style="font-size: 0.875rem; color: #3f484d; font-weight: 500;">Didn't receive the code?</p>
+                            <button type="button" onclick="resendCode()" style="color: #944a00; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: all 0.2s; background: none; border: none; cursor: pointer;" onmouseover="this.style.color='#663100'" onmouseout="this.style.color='#944a00'">
+                                Resend Code
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Trust Indicator -->
+            <div style="margin-top: 3rem; display: flex; justify-content: center; align-items: center; gap: 2rem; opacity: 0.6;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-family: 'Material Symbols Outlined'; color: #735c00; font-size: 1.25rem;">verified_user</span>
+                    <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Bank-Grade Security</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-family: 'Material Symbols Outlined'; color: #735c00; font-size: 1.25rem;">lock</span>
+                    <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">End-to-End Encrypted</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="width: 100%; padding: 3rem; border-top: 1px solid rgba(63, 72, 77, 0.1); background: #f7f9fc;">
+        <div style="max-width: 80rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem;" class="md:flex-row">
+            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.125rem; font-weight: 700; color: #004d65;">Voyager</div>
+            <div style="display: flex; gap: 2rem;">
+                <a href="#" style="color: #3f484d; opacity: 0.7; font-size: 0.875rem; transition: all 0.2s;" onmouseover="this.style.color='#944a00'; this.style.opacity='1'" onmouseout="this.style.color='#3f484d'; this.style.opacity='0.7'">Privacy Policy</a>
+                <a href="#" style="color: #3f484d; opacity: 0.7; font-size: 0.875rem; transition: all 0.2s;" onmouseover="this.style.color='#944a00'; this.style.opacity='1'" onmouseout="this.style.color='#3f484d'; this.style.opacity='0.7'">Terms of Service</a>
+                <a href="#" style="color: #3f484d; opacity: 0.7; font-size: 0.875rem; transition: all 0.2s;" onmouseover="this.style.color='#944a00'; this.style.opacity='1'" onmouseout="this.style.color='#3f484d'; this.style.opacity='0.7'">Support</a>
+            </div>
+            <div style="color: #3f484d; opacity: 0.7; font-size: 0.875rem;">© 2024 The Editorial Voyager. All rights reserved.</div>
+        </div>
+    </footer>
+</div>
+
+<script>
+// Auto-focus OTP inputs
+const otpInputs = document.querySelectorAll('.otp-input');
+otpInputs.forEach((input, index) => {
+    input.addEventListener('input', (e) => {
+        if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+            otpInputs[index + 1].focus();
+        }
+    });
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && e.target.value.length === 0 && index > 0) {
+            otpInputs[index - 1].focus();
+        }
+    });
+});
+
+// Form submission
+document.getElementById('verification-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = Array.from(otpInputs).map(input => input.value).join('');
+    
+    try {
+        const response = await fetch('/api/auth/verify-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+        });
+        
+        if (response.ok) {
+            window.location.href = '/';
+        } else {
+            const error = await response.json();
+            alert(error.message || 'Verification failed. Please try again.');
+        }
+    } catch (error) {
+        console.error('Verification error:', error);
+        alert('An error occurred. Please try again.');
+    }
+});
+
+function resendCode() {
+    // Implementation for resending code
+    alert('A new verification code has been sent to your email.');
+}
+</script>

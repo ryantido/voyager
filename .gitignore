@@ -1,0 +1,11 @@
+node_modules
+.env*
+!.env.example
+Voyager/
+dist/
+**/*.ts
+/generated/prisma
+src/generated/prisma
+REFACTORING_SPECIFICATION.md
+seed.ts
+stitch_voyager_checkout_summary/

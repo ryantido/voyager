@@ -1,0 +1,87 @@
+<!-- Settings Page - Azure Horizon Design -->
+<div style="background-color: #f7f9fc; font-family: 'Manrope', sans-serif; color: #181c1e; -webkit-font-smoothing: antialiased; min-height: 100vh;">
+    <%- include('partials/navbar') %>
+
+    <!-- Main Content -->
+    <main style="padding-top: 7rem; padding-bottom: 5rem; max-width: 80rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem;">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 3rem;" class="lg:grid-cols-12">
+            <!-- Sidebar -->
+            <div style="grid-column: span 1;" class="lg:col-span-3">
+                <div style="position: sticky; top: 7rem;">
+                    <div style="background: #ffffff; padding: 1rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+                        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="/profile" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">person</span>
+                                Profile
+                            </a>
+                            <a href="/bookings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">confirmation_number</span>
+                                My Bookings
+                            </a>
+                            <a href="/favorites" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600; color: #3f484d; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;" onmouseover="this.style.backgroundColor='#f2f4f6'" onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-family: 'Material Symbols Outlined';">favorite</span>
+                                Favorites
+                            </a>
+                            <a href="/settings" style="padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 700; color: #004d65; background: #bfe9ff; display: flex; align-items: center; gap: 0.75rem;">
+                                <span style="font-family: 'Material Symbols Outlined';">settings</span>
+                                Settings
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div style="grid-column: span 1;" class="lg:col-span-9">
+                <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 700; color: #181c1e; margin-bottom: 1.5rem;">Settings</h1>
+                
+                <!-- Account Settings -->
+                <div style="background: #ffffff; padding: 2rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); margin-bottom: 2rem;">
+                    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 700; color: #181c1e; margin-bottom: 1.5rem;">Account Settings</h2>
+                    
+                    <form method="POST" action="/api/users/profile" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <input type="hidden" name="_method" value="PUT">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div>
+                                <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Name</label>
+                                <input type="text" name="name" value="<%= user?.name || '' %>" style="width: 100%; padding: 0.75rem 1rem; background: #f2f4f6; border: none; border-radius: 0.5rem; outline: none; font-family: inherit;" onfocus="this.style.boxShadow='0 0 0 2px #004d65'" onblur="this.style.boxShadow='none'"/>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Email</label>
+                                <input type="email" name="email" value="<%= user?.email || '' %>" style="width: 100%; padding: 0.75rem 1rem; background: #f2f4f6; border: none; border-radius: 0.5rem; outline: none; font-family: inherit;" onfocus="this.style.boxShadow='0 0 0 2px #004d65'" onblur="this.style.boxShadow='none'"/>
+                            </div>
+                        </div>
+                        <button type="submit" style="padding: 0.75rem 1.5rem; background: #004d65; color: #ffffff; font-weight: 700; border: none; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#006685'" onmouseout="this.style.backgroundColor='#004d65'">Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Password Change -->
+                <div style="background: #ffffff; padding: 2rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); margin-bottom: 2rem;">
+                    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 700; color: #181c1e; margin-bottom: 1.5rem;">Change Password</h2>
+                    
+                    <form method="POST" action="/api/users/password" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Current Password</label>
+                            <input type="password" name="currentPassword" style="width: 100%; padding: 0.75rem 1rem; background: #f2f4f6; border: none; border-radius: 0.5rem; outline: none; font-family: inherit;" onfocus="this.style.boxShadow='0 0 0 2px #004d65'" onblur="this.style.boxShadow='none'"/>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">New Password</label>
+                            <input type="password" name="newPassword" style="width: 100%; padding: 0.75rem 1rem; background: #f2f4f6; border: none; border-radius: 0.5rem; outline: none; font-family: inherit;" onfocus="this.style.boxShadow='0 0 0 2px #004d65'" onblur="this.style.boxShadow='none'"/>
+                        </div>
+                        <button type="submit" style="padding: 0.75rem 1.5rem; background: #004d65; color: #ffffff; font-weight: 700; border: none; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#006685'" onmouseout="this.style.backgroundColor='#004d65'">Update Password</button>
+                    </form>
+                </div>
+
+                <!-- Danger Zone -->
+                <div style="background: #ffffff; padding: 2rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); border: 1px solid #fee2e2;">
+                    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 700; color: #991b1b; margin-bottom: 1.5rem;">Danger Zone</h2>
+                    <p style="color: #70787e; margin-bottom: 1rem;">Once you delete your account, there is no going back. Please be certain.</p>
+                    <form method="POST" action="/api/users/delete">
+                        <input type="hidden" name="_method" value="DELETE">
+                        <button type="submit" style="padding: 0.75rem 1.5rem; background: #dc2626; color: #ffffff; font-weight: 700; border: none; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#b91c1c'" onmouseout="this.style.backgroundColor='#dc2626'">Delete Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

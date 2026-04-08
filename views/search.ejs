@@ -1,0 +1,172 @@
+<div style="background-color: #f7f9fc; font-family: 'Manrope', sans-serif; color: #181c1e; -webkit-font-smoothing: antialiased;">
+    <%- include('partials/navbar') %>
+
+    <main style="padding-top: 8rem; padding-bottom: 5rem; padding-left: 2rem; padding-right: 2rem; max-width: 1536px; margin: 0 auto;">
+        <!-- Page Header -->
+        <header style="margin-bottom: 3rem;">
+            <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 3rem; font-weight: 800; letter-spacing: -0.025em; color: #004d65; margin-bottom: 1rem;">Hotel Search Results</h1>
+            <p style="color: #3f484d; font-weight: 500; font-size: 1.125rem; max-width: 32rem; line-height: 1.6;">Discover curated stays that blend architectural elegance with unparalleled comfort. Your journey begins here.</p>
+        </header>
+
+        <div style="display: flex; flex-direction: column; gap: 3rem;" class="lg:flex-row">
+            <!-- Sidebar Filters -->
+            <aside style="width: 100%; flex-shrink: 0; display: flex; flex-direction: column; gap: 2.5rem;" class="lg:w-80">
+                <form method="GET" action="/search" style="background-color: #f2f4f6; border-radius: 0.75rem; padding: 2rem; position: sticky; top: 7rem;">
+                    <h2 style="font-size: 1.25rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: #004d65; margin-bottom: 2rem;">Refine Search</h2>
+                    
+                    <!-- Location Search -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <label style="display: block; font-size: 0.875rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Location</label>
+                        <input type="text" name="location" value="<%= query?.location || '' %>" placeholder="Search location..." style="width: 100%; padding: 0.75rem 1rem; background: #ffffff; border: none; border-radius: 0.5rem; outline: none; font-family: inherit;" onfocus="this.style.boxShadow='0 0 0 2px #004d65'" onblur="this.style.boxShadow='none'"/>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <label style="display: block; font-size: 0.875rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Price per night</label>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <input type="range" name="maxPrice" min="100" max="2000" value="<%= query?.maxPrice || '2000' %>" style="width: 100%; height: 0.375rem; background-color: #e0e3e5; border-radius: 9999px; appearance: none; accent-color: #944a00;"/>
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; font-weight: 600; color: #004d65;">
+                                <span>$100</span>
+                                <span id="priceValue">$<%= query?.maxPrice || '2000' %>+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ratings -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <label style="display: block; font-size: 0.875rem; font-weight: 700; color: #3f484d; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Guest Rating</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="rating" value="9" <%= query?.rating?.includes('9') ? 'checked' : '' %> style="border-radius: 0.25rem; border-color: #bfc8ce; color: #004d65; width: 1.25rem; height: 1.25rem; transition: all 0.2s;"/>
+                                <span style="margin-left: 0.75rem; font-weight: 500; color: #181c1e; transition: color 0.2s;" onmouseover="this.style.color='#004d65'" onmouseout="this.style.color='#181c1e'">Exceptional 9+</span>
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="rating" value="8" <%= query?.rating?.includes('8') ? 'checked' : '' %> style="border-radius: 0.25rem; border-color: #bfc8ce; color: #004d65; width: 1.25rem; height: 1.25rem; transition: all 0.2s;"/>
+                                <span style="margin-left: 0.75rem; font-weight: 500; color: #181c1e; transition: color 0.2s;" onmouseover="this.style.color='#004d65'" onmouseout="this.style.color='#181c1e'">Very Good 8+</span>
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="rating" value="7" <%= query?.rating?.includes('7') ? 'checked' : '' %> style="border-radius: 0.25rem; border-color: #bfc8ce; color: #004d65; width: 1.25rem; height: 1.25rem; transition: all 0.2s;"/>
+                                <span style="margin-left: 0.75rem; font-weight: 500; color: #181c1e; transition: color 0.2s;" onmouseover="this.style.color='#004d65'" onmouseout="this.style.color='#181c1e'">Good 7+</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" style="width: 100%; padding: 1rem; background: #004d65; color: #ffffff; font-weight: 700; border-radius: 0.5rem; border: none; cursor: pointer; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#006685'" onmouseout="this.style.backgroundColor='#004d65'">Apply Filters</button>
+                </form>
+            </aside>
+
+            <!-- Results List -->
+            <section style="flex: 1;">
+                <!-- Sorting & Stats -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem;" class="sm:flex-row sm:justify-between sm:items-center">
+                    <p style="color: #3f484d; font-weight: 500;">Showing <span style="color: #181c1e; font-weight: 700;">128 exceptional properties</span> in Santorini</p>
+                    <div style="display: flex; align-items: center; background-color: #f2f4f6; padding: 0.375rem; border-radius: 9999px;">
+                        <button style="padding: 0.5rem 1.5rem; background: #ffffff; color: #004d65; font-weight: 700; border-radius: 9999px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); font-size: 0.875rem;">Popularity</button>
+                        <button style="padding: 0.5rem 1.5rem; color: #3f484d; font-weight: 700; border-radius: 9999px; font-size: 0.875rem; transition: color 0.2s;" onmouseover="this.style.color='#004d65'" onmouseout="this.style.color='#3f484d'">Price</button>
+                        <button style="padding: 0.5rem 1.5rem; color: #3f484d; font-weight: 700; border-radius: 9999px; font-size: 0.875rem; transition: color 0.2s;" onmouseover="this.style.color='#004d65'" onmouseout="this.style.color='#3f484d'">Rating</button>
+                    </div>
+                </div>
+
+                <!-- Hotel Grid/List -->
+                <div style="display: flex; flex-direction: column; gap: 3rem;">
+                    <% hotels.forEach(hotel => { %>
+                    <!-- Hotel Card -->
+                    <div style="display: flex; flex-direction: column; background: #ffffff; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: all 0.3s;" class="xl:flex-row" onmouseover="this.style.boxShadow='0 25px 50px -12px rgba(0, 77, 101, 0.1)'" onmouseout="this.style.boxShadow='0 1px 3px rgba(0, 0, 0, 0.1)'">
+                        <a href="/hotel/<%= hotel.id %>" style="position: relative; width: 100%; height: 20rem; flex-shrink: 0; text-decoration: none;" class="xl:w-[450px] xl:h-[320px]">
+                            <img src="<%= hotel.image %>" alt="<%= hotel.name %>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'"/>
+                            <% if (hotel.badge) { %>
+                            <div style="position: absolute; top: 1.5rem; left: 1.5rem;">
+                                <span style="background: #944a00; color: #ffffff; padding: 0.375rem 1rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em;"><%= hotel.badge %></span>
+                            </div>
+                            <% } %>
+                        </a>
+                        <div style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                    <a href="/hotel/<%= hotel.id %>" style="text-decoration: none;">
+                                        <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; color: #004d65; transition: color 0.2s;" onmouseover="this.style.color='#006685'" onmouseout="this.style.color='#004d65'"><%= hotel.name %></h3>
+                                    </a>
+                                    <div style="display: flex; align-items: center; background-color: #e6e8eb; padding: 0.25rem 0.75rem; border-radius: 0.5rem;">
+                                        <span style="font-family: 'Material Symbols Outlined'; color: #735c00; font-size: 0.875rem; margin-right: 0.25rem; font-variation-settings: 'FILL' 1;">star</span>
+                                        <span style="font-weight: 700; color: #004d65;"><%= hotel.rating %></span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; color: #3f484d; font-weight: 600; margin-bottom: 1rem;">
+                                    <span style="font-family: 'Material Symbols Outlined'; font-size: 1.125rem; margin-right: 0.5rem;">location_on</span>
+                                    <%= hotel.location %>
+                                </div>
+                                <p style="color: #3f484d; line-height: 1.6; max-width: 28rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem;"><%= hotel.description || 'Experience luxury and comfort at its finest.' %></p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;" class="sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                    <span style="font-size: 0.75rem; font-weight: 700; color: #3f484d; display: block; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Starting from</span>
+                                    <span style="font-size: 2rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; color: #004d65;">$<%= hotel.price %> <span style="font-size: 1rem; font-weight: 500; color: #3f484d;">/ night</span></span>
+                                </div>
+                                <div style="display: flex; gap: 0.75rem;">
+                                    <form method="POST" action="/api/favorites">
+                                        <input type="hidden" name="hotelId" value="<%= hotel.id %>">
+                                        <button type="submit" style="padding: 0.75rem; background: #ffffff; color: #004d65; font-weight: 700; border-radius: 0.5rem; transition: all 0.2s; border: 2px solid #004d65; cursor: pointer; display: flex; align-items: center; justify-content: center;" onmouseover="this.style.backgroundColor='#004d65'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='#ffffff'; this.style.color='#004d65'">
+                                            <span style="font-family: 'Material Symbols Outlined';">favorite</span>
+                                        </button>
+                                    </form>
+                                    <a href="/hotel/<%= hotel.id %>" style="padding: 0.75rem 1.5rem; background: #004d65; color: #ffffff; font-weight: 700; border-radius: 0.5rem; transition: all 0.2s; border: none; cursor: pointer; text-decoration: none; display: flex; align-items: center;" onmouseover="this.style.backgroundColor='#006685'" onmouseout="this.style.backgroundColor='#004d65'">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+                </div>
+
+                <!-- Pagination -->
+                <div style="margin-top: 5rem; display: flex; justify-content: center; align-items: center; gap: 1rem;">
+                    <button style="width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background-color: #f2f4f6; color: #004d65; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#004d65'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='#f2f4f6'; this.style.color='#004d65'">
+                        <span style="font-family: 'Material Symbols Outlined';">chevron_left</span>
+                    </button>
+                    <button style="width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background: #004d65; color: #ffffff; font-weight: 700;">1</button>
+                    <button style="width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background-color: #f2f4f6; color: #004d65; font-weight: 700; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#bfe9ff'" onmouseout="this.style.backgroundColor='#f2f4f6'">2</button>
+                    <button style="width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background-color: #f2f4f6; color: #004d65; font-weight: 700; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#bfe9ff'" onmouseout="this.style.backgroundColor='#f2f4f6'">3</button>
+                    <span style="color: #3f484d; font-weight: 700; padding: 0 0.5rem;">...</span>
+                    <button style="width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background-color: #f2f4f6; color: #004d65; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#004d65'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='#f2f4f6'; this.style.color='#004d65'">
+                        <span style="font-family: 'Material Symbols Outlined';">chevron_right</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="width: 100%; padding-top: 5rem; padding-bottom: 2.5rem; background-color: #f2f4f6; transition: background-color 0.3s;">
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 3rem; padding: 0 2rem; max-width: 80rem; margin: 0 auto;" class="md:grid-cols-4">
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="font-size: 1.125rem; font-weight: 700; color: #004d65; font-family: 'Plus Jakarta Sans', sans-serif;">Voyager</div>
+                <p style="color: #3f484d; font-size: 0.875rem; font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6;">Defining the next era of editorial travel. Curating experiences that linger in the memory long after the return home.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <h4 style="color: #004d65; font-weight: 700; margin-bottom: 1.5rem; font-family: 'Plus Jakarta Sans', sans-serif;">Explore</h4>
+                <ul style="display: flex; flex-direction: column; gap: 1rem; font-family: 'Manrope', sans-serif; font-size: 0.875rem; -webkit-font-smoothing: antialiased;">
+                    <li><a href="#" style="color: #3f484d; transition: color 0.3s;" onmouseover="this.style.color='#944a00'" onmouseout="this.style.color='#3f484d'">Destinations</a></li>
+                    <li><a href="#" style="color: #3f484d; transition: color 0.3s;" onmouseover="this.style.color='#944a00'" onmouseout="this.style.color='#3f484d'">Hotels</a></li>
+                    <li><a href="#" style="color: #3f484d; transition: color 0.3s;" onmouseover="this.style.color='#944a00'" onmouseout="this.style.color='#3f484d'">Travel Guides</a></li>
+                </ul>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <h4 style="color: #004d65; font-weight: 700; margin-bottom: 1.5rem; font-family: 'Plus Jakarta Sans', sans-serif;">Support</h4>
+                <ul style="display: flex; flex-direction: column; gap: 1rem; font-family: 'Manrope', sans-serif; font-size: 0.875rem; -webkit-font-smoothing: antialiased;">
+                    <li><a href="#" style="color: #3f484d; transition: color 0.3s;" onmouseover="this.style.color='#944a00'" onmouseout="this.style.color='#3f484d'">Help Center</a></li>
+                    <li><a href="#" style="color: #3f484d; transition: color 0.3s;" onmouseover="this.style.color='#944a00'" onmouseout="this.style.color='#3f484d'">Terms of Service</a></li>
+                    <li><a href="#" style="color: #3f484d; transition: color 0.3s;" onmouseover="this.style.color='#944a00'" onmouseout="this.style.color='#3f484d'">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <h4 style="color: #004d65; font-weight: 700; margin-bottom: 1.5rem; font-family: 'Plus Jakarta Sans', sans-serif;">Newsletter</h4>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <input type="email" placeholder="Email Address" style="background: white; border: none; border-radius: 0.5rem; padding: 0.75rem; font-size: 0.875rem; transition: all 0.2s;" onfocus="this.style.outline='2px solid #004d65'" onblur="this.style.outline='none'"/>
+                    <button style="background: #004d65; color: #ffffff; font-weight: 700; padding: 0.75rem; border-radius: 0.5rem; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#006685'" onmouseout="this.style.backgroundColor='#004d65'">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 5rem; padding: 0 2rem; max-width: 80rem; margin-left: auto; margin-right: auto; padding-top: 2rem; border-top: 1px solid rgba(63, 72, 77, 0.2); text-align: center; color: #3f484d; font-family: 'Manrope', sans-serif; font-size: 0.875rem; -webkit-font-smoothing: antialiased;">
+            © 2024 The Editorial Voyager. All rights reserved.
+        </div>
+    </footer>
+</div>
